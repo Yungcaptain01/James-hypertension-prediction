@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hypertension Risk Checker | James Odepidan</title>
+  <meta name="description" content="A logistic regression hypertension risk checker built in R and Shiny on NHANES 2017-2018 data, by James Oluwafemi Odepidan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <a class="brand" href="#top">J. Odepidan</a>
+    <nav aria-label="Primary">
+      <a href="#checker">Checker</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <p class="role">Health data scientist and researcher</p>
+      <h1>Hypertension risk checker</h1>
+      <p class="lede">A logistic regression model that estimates the likelihood of hypertension from seven clinical indicators, trained on NHANES 2017-2018 and deployed as an interactive Shiny app.</p>
+      <div class="stats">
+        <div><strong>0.79</strong><span>AUC</span></div>
+        <div><strong>0.81</strong><span>Sensitivity</span></div>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="#checker">Try the checker</a>
+        <a class="btn" href="https://github.com/Yungcaptain01/R-studio/tree/main/Hypertension%20model" target="_blank" rel="noopener">View code on GitHub</a>
+      </div>
+    </section>
+
+    <section id="checker">
+      <h2>Try the checker</h2>
+      <iframe class="app-frame" src="https://yung-captain.shinyapps.io/hypertension_app/" title="Hypertension risk checker (Shiny app)" loading="lazy"></iframe>
+      <p class="caption">The app may take a few seconds to wake up. If it stays blank, <a href="https://yung-captain.shinyapps.io/hypertension_app/" target="_blank" rel="noopener">open it in a new tab</a>. This is a research demo, not medical advice.</p>
+    </section>
+
+    <section id="about">
+      <h2>About the project</h2>
+      <div class="two-col">
+        <div>
+          <p class="body-text">The model uses age, sex, height, weight, waist circumference, smoking status, and diabetes diagnosis to estimate hypertension risk. I developed and validated it in RStudio, then published it with Shiny and rsconnect so anyone can use it in a browser.</p>
+          <h3>Inputs</h3>
+          <ul class="chips">
+            <li>Age</li><li>Sex</li><li>Height</li><li>Weight</li>
+            <li>Waist circumference</li><li>Smoking status</li><li>Diabetes diagnosis</li>
+          </ul>
+          <h3>Tools</h3>
+          <ul class="chips">
+            <li>R</li><li>RStudio</li><li>Shiny</li><li>pROC</li><li>rsconnect</li><li>tidyverse</li><li>dplyr</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Model performance</h3>
+          <div class="chart-wrap">
+            <canvas id="metricsChart" role="img" aria-label="Bar chart: AUC 0.79 and sensitivity 0.81"></canvas>
+          </div>
+          <p class="caption">Higher is better. Both scales run from 0 to 1.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="body-text">James Oluwafemi Odepidan, public health research assistant working in R and health data analysis. I'm interested in using data to support better healthcare systems and to prevent illness and death from non-communicable diseases.</p>
+      <ul class="links">
+        <li><a href="mailto:odepidanfemi11@gmail.com">odepidanfemi11@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/james-odepidan-a5617a38b" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/Yungcaptain01/R-studio/tree/main/Hypertension%20model" target="_blank" rel="noopener">GitHub: Hypertension model</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><p>&copy; <span id="year"></span> James Oluwafemi Odepidan</p></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
